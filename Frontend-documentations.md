@@ -1,4 +1,7 @@
-## Directory Structure Proposal
+# Project Structure & Guidelines
+
+<details>
+<summary>📁 Directory Structure</summary>
 
 ```
 src/
@@ -23,32 +26,32 @@ src/
   │   └── api/                       # API routes
   │       └── [route]/
   │           └── route.ts
-	├── components/
-	│   ├── ui/                 　　　　# Shadcn/ui components
-	│   │
-	│   ├── features/           　　　　# Feature-specific components
-	│	  │   ├── modal.tsx              # Common modal component
-	│	  │   ├── rsvp/.                 # RSVP-related
-	│   │   ├── event/　　　　　　　　　# ⭐️(Consultation) Should components be split by screen?
-	│   │   │   ├── announce/   　　　　# Announcement feature related
-	│   │   │   │   ├── AnnounceCard.tsx
-	│   │   │   │   └── AnnounceReply.tsx
-	│   │   │   │
-	│   │   │   ├── timeline/          # Timeline feature related
-	│   │   │   ├── album/             # Album feature related
-	│   │   │   └── common/            # Common components for event pages
-	│   │   └── mypage/
-	│   │       ├── profile.tsx        # Profile related
-	│   │       ├── family.tsx         # Family related
-	│   │       │   ├── FamilyCard.tsx 
-	│   │       │   └── FamilyEditModal.tsx
-	│   │       │   └── FamilyDeleteModal.tsx
-	│   │       └── groups/            # Groups related
-	│   │           └── GroupCard.tsx
-	│   │
-	│   └── layouts/                   # Layout components
-	│       ├── Header.tsx
-	│       └── Footer.tsx
+  │	├── components/
+  │	│   ├── ui/                 　　　　# Shadcn/ui components
+  │	│   │
+  │	│   ├── features/           　　　　# Feature-specific components
+  │	│	  │   ├── modal.tsx              # Common modal component
+  │	│	  │   ├── rsvp/.                 # RSVP-related
+  │	│   │   ├── event/　　　　　　　　　  # Should components be split by screen?
+  │	│   │   │   ├── announce/   　　　　# Announcement feature related
+  │	│   │   │   │   ├── AnnounceCard.tsx
+  │	│   │   │   │   └── AnnounceReply.tsx
+  │	│   │   │   │
+  │	│   │   │   ├── timeline/          # Timeline feature related
+  │	│   │   │   ├── album/             # Album feature related
+  │	│   │   │   └── common/            # Common components for event pages
+  │	│   │   └── mypage/
+  │	│   │       ├── profile.tsx        # Profile related
+  │	│   │       ├── family.tsx         # Family related
+  │	│   │       │   ├── FamilyCard.tsx 
+  │	│   │       │   └── FamilyEditModal.tsx
+  │	│   │       │   └── FamilyDeleteModal.tsx
+  │	│   │       └── groups/            # Groups related
+  │	│   │           └── GroupCard.tsx
+  │	│   │
+  │	│   └── layouts/                   # Layout components
+  │	│       ├── Header.tsx
+  │	│       └── Footer.tsx
   │
   ├── lib/
       ├── actions/                   # Server Actions
@@ -78,219 +81,133 @@ src/
   └── public/                        # Static files
       ├── images/
       └── icons/
-
 ```
+</details>
 
-## 命名規則
+<details>
+<summary>📝 Naming Conventions</summary>
 
-```
-- コンポーネント: PascalCase (例: MyPage.tsx)
-- 一般関数: camelCase (例: formatDate.ts)
-- カスタム変数(Tailwindのカスタムなど)、typeファイル : kebab-case(例: background-light)
-- 定数: SCREAMING_SNAKE_CASE (例: API_ENDPOINTS.ts)
-- ページ: page.tsx
-- レイアウト: layout.tsx
-- ローディング: loading.tsx
-- エラー: error.tsx
-- 404: not-found.tsx
-```
+- Components: PascalCase (e.g., `MyPage.tsx`)
+- Functions: camelCase (e.g., `formatDate.ts`)
+- Variables/Types: kebab-case (e.g., `background-light`)
+- Constants: SCREAMING_SNAKE_CASE (e.g., `API_ENDPOINTS.ts`)
+- Special files:
+  - `page.tsx`
+  - `layout.tsx`
+  - `loading.tsx`
+  - `error.tsx`
+  - `not-found.tsx`
 
-### 型定義
-
-- インターフェース:
-
-```tsx
+### Type Definitions
+```typescript
+// Interface
 interface IUserData {
   id: string;
   name: string;
 }
-```
 
-- 型エイリアス:
-
-```tsx
+// Type Alias
 type UserProfileType = {
   userData: IUserData;
   settings: IUserSettings;
 }
 ```
+</details>
 
-## コンポーネントの分割基準 (AIに聞きました。他にご意見あればください)
+<details>
+<summary>🔄 Component Guidelines</summary>
 
-- 1ファイル100行を超える場合は分割を検討
-- 3階層以上のネストがある場合は分割を検討
-- 同じコードパターンが2回以上出現する場合は共通化を検討
+- Split file if it exceeds 100 lines
+- Split file if there are 3+ levels of nesting
+- Abstract common patterns that appear more than twice
+</details>
 
-## スタイリング
+<details>
+<summary>🎨 Styling</summary>
 
-- `prettier-plugin-tailwindcss` を使用 (Tailwind CSS のクラス名の並び順を自動的に整えてくれるツール)
-- ⭐️共通スタイルはcnユーティリティを使用する？私は使ったことない！
+- Use prettier-plugin-tailwindcss for class ordering
+</details>
 
-```tsx
-import { cn } from "@/lib/utils";
+<details>
+<summary>⚡ Performance</summary>
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary";
+- Use `useMemo` for large arrays
+- Use `useCallback` for event handlers
+- Use `next/image` for images
+- Utilize `Suspense` and `loading.tsx`
+</details>
+
+<details>
+<summary>🚨 Error Handling</summary>
+
+### Server Actions Error Handling
+```typescript
+'use server'
+
+import { z } from 'zod'
+
+const FormSchema = z.object({
+  email: z.string().email('Invalid email address')
+})
+
+export async function submitForm(prevState: any, formData: FormData) {
+  try {
+    const validatedFields = FormSchema.safeParse({
+      email: formData.get('email')
+    })
+
+    if (!validatedFields.success) {
+      return {
+        errors: validatedFields.error.flatten().fieldErrors,
+        message: 'Invalid input. Please check the form.',
+        success: false
+      }
+    }
+
+    return {
+      message: 'Success!',
+      success: true
+    }
+  } catch (error) {
+    return {
+      message: error instanceof Error ? error.message : 'An unexpected error occurred',
+      success: false
+    }
+  }
 }
-
-const Button = ({ className, variant = "primary", ...props }: ButtonProps) => {
-  return (
-    <button
-      className={cn(
-        "px-4 py-2 rounded-lg",
-        variant === "primary" && "bg-blue-500 text-white",
-        variant === "secondary" && "bg-gray-200 text-gray-800",
-        className
-      )}
-      {...props}
-    />
-  );
-};
-
 ```
 
-## パフォーマンス考慮事項
+### Client Component Usage
+```typescript
+'use client'
 
-- 大きな配列の処理には useMemo を使用 ※必要に応じて
-- イベントハンドラには useCallback を使用 ※必要に応じて
-- 画像は next/image を使用
-- 必要に応じて Suspense と loading.tsx を活用
+import { useActionState } from 'react'
+import { submitForm } from './action'
 
-## エラーハンドリング
+export default function FormComponent() {
+  const [state, formAction] = useActionState(submitForm, {
+    message: null,
+    success: false,
+    errors: {}
+  })
 
-- server actionのエラー取り扱い
-    
-    →Server Actionでは `useActionState` を使ってエラーハンドリングするのが良さそう 👍🏻
-    
-    - ソースコード例 (Next公式)
-        - Server Action 定義
-            
-            ```jsx
-            'use server'
-            
-            import { z } from 'zod'
-            
-            // Define a schema for input validation
-            const FormSchema = z.object({
-              email: z.string().email('Invalid email address')
-            })
-            
-            export async function submitForm(prevState: any, formData: FormData) {
-              try {
-                // Validate input
-                const validatedFields = FormSchema.safeParse({
-                  email: formData.get('email')
-                })
-            
-                // Check for validation errors
-                if (!validatedFields.success) {
-                  return {
-                    errors: validatedFields.error.flatten().fieldErrors,
-                    message: 'Invalid input. Please check the form.',
-                    success: false
-                  }
-                }
-            
-                // Simulate an operation that might fail
-                await someRiskyOperation(validatedFields.data.email)
-            
-                return {
-                  message: 'Form submitted successfully!',
-                  success: true
-                }
-              } catch (error) {
-                // Log the error (in a real app, use a proper logging service)
-                console.error('Form submission error:', error)
-            
-                // Return a user-friendly error message
-                return {
-                  message: error instanceof Error 
-                    ? error.message 
-                    : 'An unexpected error occurred. Please try again.',
-                  success: false
-                }
-              }
-            }
-            
-            // Simulated risky operation
-            async function someRiskyOperation(email: string) {
-              // Simulate a potential failure
-              if (email.includes('test')) {
-                throw new Error('Cannot submit test emails')
-              }
-              
-              // Simulate async operation
-              await new Promise(resolve => setTimeout(resolve, 1000))
-            }
-            ```
-            
-        - Server Action 呼び出し
-            
-            ```jsx
-            'use client'
-            
-            import { useActionState } from 'react'
-            import { submitForm } from './action'
-            import { Button } from '@/components/ui/button'
-            
-            export default function FormComponent() {
-              const [state, formAction] = useActionState(submitForm, {
-                message: null,
-                success: false,
-                errors: {}
-              })
-            
-              return (
-                <form action={formAction} className="space-y-4">
-                  <input 
-                    type="email" 
-                    name="email" 
-                    required 
-                    className="border p-2 w-full"
-                    placeholder="Enter your email"
-                  />
-                  
-                  <Button type="submit">Submit</Button>
-            
-                  {state.message && (
-                    <div className={`
-                      p-3 rounded 
-                      ${state.success 
-                        ? 'bg-green-100 text-green-800' 
-                        : 'bg-red-100 text-red-800'
-                      }
-                    `}>
-                      {state.message}
-                    </div>
-                  )}
-            
-                  {state.errors?.email && (
-                    <div className="text-red-500">
-                      {state.errors.email}
-                    </div>
-                  )}
-                </form>
-              )
-            }
-            ```
-            
+  return (
+    <form action={formAction}>
+      {/* Form contents */}
+    </form>
+  )
+}
+```
+</details>
 
-参考 : https://nextjs.org/docs/app/building-your-application/routing/error-handling
+<details>
+<summary>📌 Best Practices</summary>
 
-- 401エラー
-    
-    各API呼び出し前に認証確認をする
-    
+1. Use Server Components by default
+2. Use Server Actions for data operations
+3. Check authentication before API calls
 
-## 👶🏻 🎈その他共有したいこと
-
-### 👉🏻 Backendとのデータ連携は基本的に `Server Action` を使用する
-
-- **参考: Server Actionについて**
-    
-    https://nextjs.org/docs/13/app/api-reference/functions/server-actions
-    
-    https://react.dev/reference/react/useActionState
-    
-
-### 👉🏻 なるべくServer componentを使用
+### Resources
+- [Server Actions Documentation](https://nextjs.org/docs/app/api-reference/functions/server-actions)
+- [Error Handling Guide](https://nextjs.org/docs/app/building-your-application/routing/error-handling)
+</details>
