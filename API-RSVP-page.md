@@ -3,7 +3,7 @@
 ## 1. Get Event and User Information
 
 ### Endpoint
-GET /api/v1/rsvp/event/{event_id}
+GET /api/v1/event/{event_id}/rsvp-form
 
 ### Description
 Retrieves event details and logged-in user information (if available).
@@ -39,7 +39,7 @@ Retrieves event details and logged-in user information (if available).
 ## 2. Submit RSVP Response
 
 ### Endpoint
-POST /api/v1/rsvp/event/{event_id}/submit
+POST /api/v1/event/{event_id}/rsvp-form
 
 ### Description
 Submits an RSVP response and sends email notifications to both host and guest.
@@ -81,68 +81,7 @@ Submits an RSVP response and sends email notifications to both host and guest.
 }
 ```
 
-### Error Responses
-| Status Code | Description                    |
-|-------------|--------------------------------|
-| 400         | Invalid request parameters     |
-| 404         | Event not found               |
-| 409         | RSVP already submitted        |
-| 500         | Internal server error         |
-
-## 3. Update User Information
-
-### Endpoint
-PATCH /api/v1/rsvp/user
-
-### Description
-Updates user information (when name is changed).
-
-### Request Body
-```json
-{
-  "name": "string",
-  "email": "string"
-}
-```
-
-### Response
-```json
-{
-  "success": boolean,
-  "message": "string"
-}
-```
-
-## 4. Update Family Information
-
-### Endpoint
-PATCH /api/v1/rsvp/family
-
-### Description
-Updates family information (when companion information is changed).
-
-### Request Body
-```json
-{
-  "family": [
-    {
-      "id": "string",
-      "name": "string"
-    }
-  ]
-}
-```
-
-### Response
-```json
-{
-  "success": boolean,
-  "message": "string"
-}
-```
-
-## Common Response Codes
-
+### Status Codes
 | Status Code | Description                    |
 |-------------|--------------------------------|
 | 200         | Success                        |
@@ -154,6 +93,4 @@ Updates family information (when companion information is changed).
 
 ## Notes
 - All API responses are returned in JSON format
-- Datetime format follows ISO 8601 standard (YYYY-MM-DDTHH:mm:ssZ)
-- Endpoints requiring authentication need Authorization header
 
