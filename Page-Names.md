@@ -7,17 +7,18 @@
 
 - マイページ (My page ) `my-page`
 - イベントホーム (Event Home) `event/[eventId]`
-- 持ち物リスト ( Things to bring )  `event/[eventId]/to-bring` → ※相談 ホストと見た目違うけどパスも変える？同じでいい気はしてる
-- スケジュール ( Schedule) `event/[eventId]/schedule` → ※相談 timeline? 
+- 持ち物リスト ( Things to bring )  `event/[eventId]/to-bring` → ※一応検討中
+- タイムライン ( Timeline) `event/[eventId]/timeline`
 - アルバム ( Album ) `event/[eventId]/album` 
-- アナウンス ( Announce  ) `event/[eventId]/announcement` → ※相談 Talkのまま？
- - 詳細 / Reply
+- アナウンス ( Announce  ) `event/[eventId]/announcements`
+- アナウンス詳細 ( Announce Detail ) `event/[eventId]/announcements/[announcementId]`
+- アナウンス返信 ( Announce Reply ) `event/[eventId]/announcements/[announcementId]/reply`
 - ゲスト (Guests) `event/[eventId]/guests`
 
 ### host only
 - イベント編集 ( Event Edit ) `event/[eventId]/edit` (MVP対象外
-- スケジュール作成 ( Schedule Create ) `event/[eventId]/schedule/create` → ※相談 timeline? 
-- スケジュール編集 ( Schedule Edit ) `event/[eventId]/schedule/[scheduleId]/edit` → ※相談 timeline? 
+- タイムライン作成 ( Timeline Create ) `event/[eventId]/timeline/create`
+- タイムライン編集 ( Timeline Edit ) `event/[eventId]/timeline/[scheduleId]/edit`
 - 持ち物リスト作成 ( Things to bring Creation )  `event/[eventId]/to-bring/create`
 - 持ち物リスト編集 ( Things to bring Edit )  `event/[eventId]/to-bring/edit`
 - 買い物リスト ( Things to buy )  `event/[eventId]to-buy` 
