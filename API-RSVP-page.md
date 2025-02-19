@@ -48,6 +48,7 @@ Retrieves logged-in user information and their family members
     "family": [
       {
         "id": "string",
+        "profile_image": "string",
         "name": "string"
       }
     ]
@@ -95,8 +96,7 @@ Submits an RSVP response and sends email notifications to both host and guest.
 ```json
 {
   "success": boolean,
-  "message": "string",
-  "rsvpId": "string"
+  "message": "string"
 }
 ```
 
