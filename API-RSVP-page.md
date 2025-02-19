@@ -18,7 +18,7 @@ Retrieves event details.
   "event": {
     "id": "string",
     "title": "string",
-    "thumbnail": "string",
+    "thumbnailUrl": "string",
     "startTime": "datetime",
     "endTime": "datetime"
   }
@@ -31,12 +31,7 @@ Retrieves event details.
 GET /api/v1/me
 
 ### Description
-Retrieves logged-in user information and their family members
-
-### Path Parameters
-| Parameter | Type   | Required | Description |
-|-----------|--------|----------|-------------|
-| event_id  | string | Yes      | Event ID    |
+Retrieves logged-in user information and family members
 
 ### Response
 ```json
@@ -44,11 +39,12 @@ Retrieves logged-in user information and their family members
   "user": {
     "id": "string",
     "name": "string",
+    "profileImageUrl": "string",
     "email": "string",
     "family": [
       {
         "id": "string",
-        "profile_image": "string",
+        "profileImageUrl": "string",
         "name": "string"
       }
     ]
@@ -72,23 +68,21 @@ Submits an RSVP response and sends email notifications to both host and guest.
 ### Request Body
 ```json
 {
-  "response": {
-    "status": "ACCEPT" | "DECLINE",
-    "restriction": "string",
-    "guest": {
-      "name": "string",
-      "email": "string"
-    },
-    "companions": [
-      {
-        "name": "string"
-      }
-    ],
-    "message": "string",
-    "termsAccepted": boolean,
-    "updateUserInfo": boolean,
-    "updateFamilyInfo": boolean
-  }
+  "status": "ACCEPT" | "DECLINE",
+  "restriction": "string",
+  "guest": {
+    "name": "string",
+    "email": "string"
+  },
+  "companions": [
+    {
+      "name": "string"
+    }
+  ],
+  "message": "string",
+  "termsAccepted": boolean,
+  "updateUserInfo": boolean,
+  "updateFamilyInfo": boolean
 }
 ```
 
