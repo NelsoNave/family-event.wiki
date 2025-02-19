@@ -25,13 +25,13 @@ Retrieves event details.
 }
 ```
 
-## 2. Get User RSVP Information
+## 2. Get User Information
 
 ### Endpoint
-GET /api/v1/event/{event_id}/user
+GET /api/v1/me
 
 ### Description
-Retrieves logged-in user information and their family members for RSVP.
+Retrieves logged-in user information and their family members
 
 ### Path Parameters
 | Parameter | Type   | Required | Description |
@@ -42,6 +42,7 @@ Retrieves logged-in user information and their family members for RSVP.
 ```json
 {
   "user": {
+    "id": "string",
     "name": "string",
     "email": "string",
     "family": [
