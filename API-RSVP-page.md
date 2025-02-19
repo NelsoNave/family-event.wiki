@@ -1,12 +1,11 @@
 # RSVP API Documentation
-
-## 1. Get Event and User Information
+## 1. Get Event Information
 
 ### Endpoint
-GET /api/v1/event/{event_id}/rsvp-form
+GET /api/v1/event/{event_id}
 
 ### Description
-Retrieves event details and logged-in user information (if available).
+Retrieves event details.
 
 ### Path Parameters
 | Parameter | Type   | Required | Description |
@@ -22,7 +21,26 @@ Retrieves event details and logged-in user information (if available).
     "thumbnail": "string",
     "startTime": "datetime",
     "endTime": "datetime"
-  },
+  }
+}
+```
+
+## 2. Get User RSVP Information
+
+### Endpoint
+GET /api/v1/event/{event_id}/user
+
+### Description
+Retrieves logged-in user information and their family members for RSVP.
+
+### Path Parameters
+| Parameter | Type   | Required | Description |
+|-----------|--------|----------|-------------|
+| event_id  | string | Yes      | Event ID    |
+
+### Response
+```json
+{
   "user": {
     "name": "string",
     "email": "string",
@@ -36,7 +54,7 @@ Retrieves event details and logged-in user information (if available).
 }
 ```
 
-## 2. Submit RSVP Response
+## 3. Submit RSVP Response
 
 ### Endpoint
 POST /api/v1/event/{event_id}/rsvp-form
