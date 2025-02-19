@@ -8,4 +8,4 @@
   * [Backend Document](Backend-Documentations)
   * [Frontend Document](Frontend-Documentations)
   * [API Document](API-Documentations) 
-    * [RSVP](API-RSVP)
+    * [RSVP](API-RSVP-page)
