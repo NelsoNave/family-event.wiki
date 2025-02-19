@@ -2,7 +2,7 @@
 ## 1. Get Event Information
 
 ### Endpoint
-GET /api/v1/event/{event_id}
+GET /api/v1/events/{event_id}
 
 ### Description
 Retrieves event details.
