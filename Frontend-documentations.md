@@ -34,24 +34,24 @@ src/
   │	│	  │   ├── rsvp/.                 # RSVP-related
   │	│   │   ├── event/　　　　　　　　　  # Should components be split by screen?
   │	│   │   │   ├── announce/   　　　　# Announcement feature related
-  │	│   │   │   │   ├── AnnounceCard.tsx
-  │	│   │   │   │   └── AnnounceReply.tsx
+  │	│   │   │   │   ├── announce-card.tsx
+  │	│   │   │   │   └── announce-reply.tsx
   │	│   │   │   │
   │	│   │   │   ├── timeline/          # Timeline feature related
   │	│   │   │   ├── album/             # Album feature related
   │	│   │   │   └── common/            # Common components for event pages
-  │	│   │   └── mypage/
+  │	│   │   └── my-page/
   │	│   │       ├── profile.tsx        # Profile related
   │	│   │       ├── family.tsx         # Family related
-  │	│   │       │   ├── FamilyCard.tsx 
-  │	│   │       │   └── FamilyEditModal.tsx
-  │	│   │       │   └── FamilyDeleteModal.tsx
+  │	│   │       │   ├── family-card.tsx 
+  │	│   │       │   └── family-edit-modal.tsx
+  │	│   │       │   └── family-delete-modal.tsx
   │	│   │       └── groups/            # Groups related
-  │	│   │           └── GroupCard.tsx
+  │	│   │           └── group-card.tsx
   │	│   │
   │	│   └── layouts/                   # Layout components
-  │	│       ├── Header.tsx
-  │	│       └── Footer.tsx
+  │	│       ├── header.tsx
+  │	│       └── footer.tsx
   │
   ├── lib/
       ├── actions/                   # Server Actions
