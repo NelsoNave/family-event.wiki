@@ -41,7 +41,7 @@ Retrieves logged-in user information and family members
     "name": "string",
     "profileImageUrl": "string",
     "email": "string",
-    "family": [
+    "userFamilies": [
       {
         "id": "string",
         "profileImageUrl": "string",
