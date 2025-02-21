@@ -80,9 +80,7 @@ Submits an RSVP response and sends email notifications to both host and guest.
     }
   ],
   "message": "string",
-  "termsAccepted": boolean,
-  "updateUserInfo": boolean,
-  "updateFamilyInfo": boolean
+  "termsAccepted": boolean
 }
 ```
 
