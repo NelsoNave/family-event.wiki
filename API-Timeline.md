@@ -31,7 +31,6 @@ Retrieves event's timeline. (both host and guest can access)
 ### Behavior
 
 - Sort by start_time
-- If start_time is the same, sort by end_time (TODO check if this is correct)
 
 ## 2. Create Timeline
 
