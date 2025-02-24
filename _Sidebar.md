@@ -10,3 +10,4 @@
   * [API Document](API-Documentations) 
     * [RSVP](API-RSVP-page)
     * [My Page](API-my-page)
+    * [Timeline](API-Timeline)
