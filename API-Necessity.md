@@ -190,7 +190,6 @@ Updates logged-in user's necessity for event.
   "data": {
     "necessity": {
       "id": "string",
-      "item": "string",
       "isAdded": boolean
     }
   }
