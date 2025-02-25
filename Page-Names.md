@@ -7,7 +7,7 @@
 
 - マイページ (My page ) `my-page`
 - イベントホーム (Event Home) `event/[eventId]`
-- 持ち物リスト ( Things to bring )  `event/[eventId]/to-bring` → ※一応検討中
+- 持ち物リスト ( Necessities )  `event/[eventId]/necessities` → ※一応検討中
 - タイムライン ( Timeline) `event/[eventId]/timeline`
 - アルバム ( Album ) `event/[eventId]/album` 
 - アナウンス ( Announce  ) `event/[eventId]/announcements`
@@ -19,8 +19,8 @@
 - イベント編集 ( Event Edit ) `event/[eventId]/edit` (MVP対象外
 - タイムライン作成 ( Timeline Create ) `event/[eventId]/timeline/create`
 - タイムライン編集 ( Timeline Edit ) `event/[eventId]/timeline/[scheduleId]/edit`
-- 持ち物リスト作成 ( Things to bring Creation )  `event/[eventId]/to-bring/create`
-- 持ち物リスト編集 ( Things to bring Edit )  `event/[eventId]/to-bring/edit`
+- 持ち物リスト作成 ( Necessities Creation )  `event/[eventId]/necessities/create`
+- 持ち物リスト編集 ( Necessities Edit )  `event/[eventId]/necessities/edit`
 - 買い物リスト ( Things to buy )  `event/[eventId]to-buy` 
 - 買い物リスト作成 ( Things to buy Creation )  `event/[eventId]/to-buy/create`
 - 買い物リスト編集 ( Things to buy Edit )  `event/[eventId]/to-buy/edit`    
