@@ -20,8 +20,8 @@ Retrieves event's timeline. (both host and guest can access)
         "id": "string",
         "title": "string",
         "description": "string",
-        "start_time": "string",
-        "end_time": "string"
+        "startTime": "string",
+        "endTime": "string"
       }
     ]
   }
@@ -50,8 +50,8 @@ Creates multiple timelines for an event. (only host can access)
     {
       "title": "string",
       "description": "string",
-      "start_time": "string",
-      "end_time": "string"
+      "startTime": "string",
+      "endTime": "string"
     }
   ]
 }
@@ -69,8 +69,8 @@ Creates multiple timelines for an event. (only host can access)
         "id": "string",
         "title": "string",
         "description": "string",
-        "start_time": "string",
-        "end_time": "string"
+        "startTime": "string",
+        "endTime": "string"
       }
     ]
   }
@@ -93,8 +93,8 @@ Creates a timeline for an event. (only host can access)
 {
   "title": "string",
   "description": "string",
-  "start_time": "string",
-  "end_time": "string"
+  "startTime": "string",
+  "endTime": "string"
 }
 ```
 
@@ -109,8 +109,8 @@ Creates a timeline for an event. (only host can access)
       "id": "string",
       "title": "string",
       "description": "string",
-      "start_time": "string",
-      "end_time": "string"
+      "startTime": "string",
+      "endTime": "string"
     }
   }
 }
@@ -132,8 +132,8 @@ Updates a timeline for an event. (only host can access)
 {
   "title": "string",
   "description": "string",
-  "start_time": "string",
-  "end_time": "string"
+  "startTime": "string",
+  "endTime": "string"
 }
 ```
 
@@ -148,8 +148,8 @@ Updates a timeline for an event. (only host can access)
       "id": "string",
       "title": "string",
       "description": "string",
-      "start_time": "string",
-      "end_time": "string"
+      "startTime": "string",
+      "endTime": "string"
     }
   }
 }
