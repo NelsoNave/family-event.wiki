@@ -32,52 +32,8 @@ Retrieves event's timeline. (both host and guest can access)
 
 - Sort by start_time
 
-## 2. Create Multiple Timelines (Batch Creation)
 
-### Endpoint
-
-POST /api/v1/events/{event_id}/timelines/batch
-
-### Description
-
-Creates multiple timelines for an event. (only host can access)
-
-### Request
-
-```json
-{
-  "timelines": [
-    {
-      "title": "string",
-      "description": "string",
-      "startTime": "string",
-      "endTime": "string"
-    }
-  ]
-}
-```
-
-### Response
-
-```json
-{
-  "success": true,
-  "message": "string",
-  "data": {
-    "timelines": [
-      {
-        "id": "string",
-        "title": "string",
-        "description": "string",
-        "startTime": "string",
-        "endTime": "string"
-      }
-    ]
-  }
-}
-```
-
-## 3. Create Single Timeline
+## 2. Create a Timeline
 
 ### Endpoint
 
@@ -116,7 +72,7 @@ Creates a timeline for an event. (only host can access)
 }
 ```
 
-## 4. Update Timeline
+## 3. Update Timeline
 
 ### Endpoint
 
@@ -155,7 +111,7 @@ Updates a timeline for an event. (only host can access)
 }
 ```
 
-## 5. Delete Timeline
+## 4. Delete Timeline
 
 ### Endpoint
 
@@ -174,7 +130,7 @@ Deletes a timeline for an event. (only host can access)
 }
 ```
 
-## 6. Generate Timelines (AI)
+## 5. Generate Timelines (AI) - optional
 
 → 　 Pending
 
