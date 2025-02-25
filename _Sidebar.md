@@ -12,3 +12,4 @@
     * [My Page](API-my-page)
     * [Timeline](API-Timeline)
     * [Necessity](API-Necessity)
+    * [Participants](API-Participants)
