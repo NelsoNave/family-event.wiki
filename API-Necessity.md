@@ -155,6 +155,7 @@ Retrieves logged-in user's necessities for event. (only guests can access)
       {
         "id": "string",
         "item": "string",
+        "isAdded": boolean,
       }
     ],
     "noteForNecessities": "string"
