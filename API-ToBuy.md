@@ -142,7 +142,34 @@ Adds an item to things to buy. (only host can access)
 }
 ```
 
-## 5. Update Item
+## 5. Update Item isPurchased
+
+### Endpoint
+
+PATCH /api/v1/events/{event_id}/things-to-buy/{item_id}/is-purchased
+
+### Description
+
+Updates the isPurchased status of an item. (only host can access)
+
+### Request
+
+```json
+{
+  "isPurchased": boolean
+}
+```
+
+### Response
+
+```json
+{
+  "success": true,
+  "message": "string"
+}
+```
+
+## 6. Update Item
 
 ### Endpoint
 
@@ -173,7 +200,7 @@ Updates an item in things to buy. (only host can access)
 }
 ```
 
-## 6. Delete Item
+## 7. Delete Item
 
 ### Endpoint
 
@@ -191,3 +218,16 @@ Deletes an item from things to buy. (only host can access)
   "message": "string"
 }
 ```
+## Status Codes
+| Status Code | Description           |
+| ----------- | --------------------- |
+| 200         | Success               |
+| 400         | Bad Request           |
+| 401         | Unauthorized          |
+| 403         | Forbidden             |
+| 404         | Not Found             |
+| 500         | Internal Server Error |
+
+## Notes
+
+- All API responses are returned in JSON format

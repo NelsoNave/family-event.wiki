@@ -10,7 +10,7 @@ GET /api/v1/events/{event_id}/participants
 
 Retrieves all participants for selected event.
 
-### Response (Host)
+### Response
 
 ```json
 {
@@ -48,7 +48,17 @@ Retrieves all participants for selected event.
 }
 ```
 
-### Response (Guest)
+## 2. Get Who is Coming
+
+### Endpoint
+
+GET /api/v1/events/{event_id}/who-is-coming
+
+### Description
+
+Retrieves accepted participants (including temporary) for selected event.
+
+### Response
 
 ```json
 {
@@ -57,14 +67,14 @@ Retrieves all participants for selected event.
       {
         "id": "string",
         "name": "string",
-        "profileImageUrl": "string"
+        "profileImageUrl?": "string"
       }
     ]
   }
 }
 ```
 
-## 2. Update Participant Attendance
+## 3. Update Participant Attendance
 
 ### Endpoint
 
@@ -98,7 +108,7 @@ Updates the attendance status of a specific participant. (only host can access)
 }
 ```
 
-## 3. Delete Participant
+## 4. Delete Participant
 
 ### Endpoint
 
@@ -124,7 +134,7 @@ Removes a participant from the event. (only host can access)
 }
 ```
 
-## 4. Add temporary participant
+## 5. Add temporary participant
 
 ### Endpoint
 
@@ -157,8 +167,26 @@ Adds a temporary participant to the event. (only host can access)
 }
 ```
 
-### Status Codes
+## 6. Delete Temporary Participant
 
+### Endpoint
+
+DELETE /api/v1/events/{event_id}/participants/temporary/{participant_id}
+
+### Description
+
+Deletes a temporary participant from the event. (only host can access)
+
+### Response
+
+```json
+{
+  "success": boolean,
+  "message": "string"
+}
+```
+
+## Status Codes
 | Status Code | Description           |
 | ----------- | --------------------- |
 | 200         | Success               |
