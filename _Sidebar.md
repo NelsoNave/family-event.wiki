@@ -11,5 +11,6 @@
     * [RSVP](API-RSVP-page)
     * [My Page](API-my-page)
     * [Timeline](API-Timeline)
+    * [To Buy](API-ToBuy)
     * [Necessity](API-Necessity)
     * [Participants](API-Participants)

@@ -20,7 +20,9 @@ Retrieves all participants for selected event.
         "id": "string",
         "name": "string",
         "profileImageUrl": "string",
-        "isAttended": boolean
+        "isAttended": boolean,
+        "messageToHost": "string",
+        "restrictionNote": "string"
         }
     ],
     "declinedParticipants": [
@@ -28,14 +30,18 @@ Retrieves all participants for selected event.
         "id": "string",
         "name": "string",
         "profileImageUrl": "string",
-        "isAttended": boolean
+        "isAttended": boolean,
+        "messageToHost": "string",
+        "restrictionNote": "string"
         }
     ],
     "tmpParticipants": [
         {
         "id": "string",
         "name": "string",
-        "isAttended": boolean
+        "isAttended": boolean,
+        "messageToHost": "string",
+        "restrictionNote": "string"
         }
     ]
   }
