@@ -25,7 +25,7 @@ Retrieves event's things to buy. (only host can access)
       }
     ]
   },
-  "budget": number // check if need totalAmount and remnant
+  "budget": number
 }
 ```
 
