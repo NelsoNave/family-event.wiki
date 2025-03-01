@@ -142,7 +142,34 @@ Adds an item to things to buy. (only host can access)
 }
 ```
 
-## 5. Update Item isPurchased
+## 5. Get Thing To Buy
+
+### Endpoint
+
+GET /api/v1/events/{event_id}/things-to-buy/{item_id}
+
+### Description
+
+Retrieves a thing to buy. (only host can access)
+
+### Response
+
+```json
+{
+  "data": {
+    "thingsToBuy": {
+      "id": "string",
+      "name": "string",
+      "price": number,
+      "quantity": number,
+      "isPurchased": boolean
+    },
+    "remainingBudget": number
+  }
+}
+```
+
+## 6. Update Item isPurchased
 
 ### Endpoint
 
@@ -169,7 +196,7 @@ Updates the isPurchased status of an item. (only host can access)
 }
 ```
 
-## 6. Update Item
+## 7. Update Item
 
 ### Endpoint
 
@@ -200,7 +227,7 @@ Updates an item in things to buy. (only host can access)
 }
 ```
 
-## 7. Delete Item
+## 8. Delete Item
 
 ### Endpoint
 
