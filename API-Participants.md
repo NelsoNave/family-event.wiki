@@ -69,7 +69,7 @@ Retrieves accepted participants (including temporary) for selected event.
       {
         "id": "string",
         "name": "string",
-        "profileImageUrl?": "string"
+        "profileImageUrl?": "string",
       }
     ]
   }
@@ -169,7 +169,34 @@ Adds a temporary participant to the event. (only host can access)
 }
 ```
 
-## 6. Delete Temporary Participant
+## 6. Update Temporary Participant Attendance
+
+### Endpoint
+
+PATCH /api/v1/events/{event_id}/participants/temporary/{participant_id}/attendance
+
+### Description
+
+Updates a temporary participant attendance. (only host can access)
+
+### Request Body
+
+```json
+{
+  "isAttended": boolean
+}
+```
+
+### Response
+
+```json
+{
+  "success": boolean,
+  "message": "string"
+}
+```
+
+## 7. Delete Temporary Participant
 
 ### Endpoint
 
