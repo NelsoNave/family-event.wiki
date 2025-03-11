@@ -113,17 +113,17 @@ Retrieves one preview picture from each face-recognition tags.
 {
   "data": {
     "tags": [
-    {
+      {
         "tag": "Amane",
-        "previewImageUrl": "https://example.com/image.jpg",
-    },
-    {
+        "previewImageUrl": "https://example.com/image.jpg"
+      },
+      {
         "tag": "Naomi",
-        "previewImageUrl": "https://example.com/image.jpg",
-    },
-    {
+        "previewImageUrl": "https://example.com/image.jpg"
+      },
+      {
         "tag": "UserA",
-        "previewImageUrl": "https://example.com/image.jpg",
+        "previewImageUrl": "https://example.com/image.jpg"
       }
     ]
   }
@@ -134,7 +134,7 @@ Retrieves one preview picture from each face-recognition tags.
 
 ### Endpoint
 
-GET /api/v1/events/{event_id}/album/{tag}
+GET /api/v1/events/{event_id}/album/tags/{tag}
 
 ### Description
 
@@ -147,15 +147,14 @@ Retrieves pictures organize by face-recognition tag.
   "data": {
     "pictures": [
       "https://example.com/image.jpg",
-      "https://example.com/image.jpg",
+      "https://example.com/image.jpg"
     ]
   }
 }
-
 ```
 
-
 ## Status Codes
+
 | Status Code | Description           |
 | ----------- | --------------------- |
 | 200         | Success               |
