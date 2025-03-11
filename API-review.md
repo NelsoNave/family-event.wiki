@@ -26,7 +26,8 @@ Retrieves event's reviews. (host and guests can access)
         }
       }
     ]
-  }
+  },
+  "hasPostedReview": boolean
 }
 ```
 
